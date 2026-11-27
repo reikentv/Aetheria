@@ -1,0 +1,253 @@
+<div id="rotate-hint"><div>📱↻<br><b>Tournez votre téléphone en mode portrait</b><br><small>AETHERIA se joue à la verticale.</small></div></div>
+<div id="goal-bar"><div id="goal-fill"></div></div>
+
+<div class="header">
+    <div class="header-title">
+        <h1>⚡ AETHERIA : Genèse Quantique</h1>
+        <span class="badge-singularity" id="header-singularity">Singularité #0</span>
+    </div>
+    <div class="header-controls">
+        <button class="btn-small" id="btn-stats">📊 Stats</button>
+        <span class="vol-box" id="vol-box" title="Volume"><button class="btn-small" id="btn-mute" aria-label="Couper / remettre le son">🔊</button><input type="range" id="vol-range" min="0" max="100" step="1" value="100" aria-label="Volume"></span>
+        <button class="btn-small" id="btn-open-tuto">💡 Tutoriel ▾</button>
+        <button class="btn-small" id="btn-manual-save">💾 Sauvegarder</button>
+        <button class="btn-small" id="btn-settings">⚙️ Paramètres</button>
+    </div>
+</div>
+
+<div class="tabbar" id="tabbar">
+    <button class="tab active" data-tab="general">🏭 Complexe</button>
+    <button class="tab" id="tab-research" data-tab="research" style="display:none">🔬 Recherches Quantiques</button>
+    <button class="tab" id="tab-tree" data-tab="tree" style="display:none">🌳 Matrice de l'Architecte</button><button class="tab" data-tab="sing" id="tab-sing" style="display:none">🌀 Singularité <span id="sing-dot" style="display:none">●</span></button>
+    <button class="tab" id="tab-osc" data-tab="osc" style="display:none">〰️ Oscilloscope</button>
+    <button class="tab" id="tab-forge" data-tab="forge" style="display:none">🛰️ Expéditions</button>
+    <button class="tab" id="tab-codex" data-tab="codex" style="display:none">📖 Codex</button>
+    <button class="tab" data-tab="archives" id="tab-archives" style="display:none">🌌 Archives Cosmiques</button>
+    <button class="tab" id="tab-laws" data-tab="laws" style="display:none">🌱 Lois d'Univers</button>
+    <span class="tab-energy" id="tab-energy"></span>
+</div>
+<div id="buffs-bar"></div>
+
+<!-- ============ PAGE : COMPLEXE ============ -->
+<div class="page" id="page-general">
+  <div class="grid3">
+    <div class="panel" id="sec-generators">
+        <h2><span>🏭 Générateurs Cosmiques</span>
+            <div class="buy-modes">
+                <button class="mode-btn active" data-mode="1">x1</button><button class="mode-btn" data-mode="10">x10</button><button class="mode-btn" data-mode="100">x100</button><button class="mode-btn" data-mode="max">MAX</button>
+            </div>
+        </h2>
+        <div class="list-scroll" id="generators-list"></div>
+    </div>
+
+    <div id="col-core">
+        <div class="panel panel-neon" id="sec-factory">
+            <div class="energy-display">
+                <div class="energy-value" id="ui-energy">0 ⚡</div>
+                <div class="energy-sub">
+                    <span>Production : <strong id="ui-eps">0 /s</strong></span>
+                    <span>Clic : <strong id="ui-epc">1 ⚡</strong></span>
+                </div>
+            </div>
+            <div class="active-buffs" id="active-buffs"></div>
+
+            <div class="reactor" id="sec-reactor">
+                <div class="reactor-head"><span>🧿 Cœur : <b id="core-name"></b></span><span id="eva-tone-label" class="muted"></span></div>
+                <div class="reactor-head" id="tt-temp"><span>🌡️ Température • <span class="zone-label" id="zone-label"></span></span><strong id="temp-val">0%</strong></div>
+                <div class="bar"><div class="bar-fill" id="temp-bar"></div><i id="mk35"></i><i id="mk80"></i></div>
+                <div class="heat-line" id="heat-line"></div>
+                <div class="reactor-head" style="margin-top:8px" id="tt-eff"><span>⚙️ Efficacité des générateurs</span><strong id="eff-val">100%</strong></div>
+                <div class="bar"><div class="bar-fill eff" id="eff-bar" style="width:100%"></div></div>
+                <div class="crash-banner" id="crash-banner" style="display:none"></div>
+                <div class="reactor-btns">
+                    <button class="btn-small" id="btn-cool">❄️ Refroidir</button>
+                    <button class="btn-small" id="btn-maint">🔧 Maintenance</button>
+                </div>
+            </div>
+
+            <div class="factory-wrapper" id="factory-click-area" title="Cliquez dans le complexe pour générer de l'énergie !">
+                <canvas id="factory-canvas" width="340" height="340"></canvas>
+                <div class="factory-hint" id="factory-hint">👆 Cliquez / Espace • visez l'anneau doré 🎯</div>
+            </div>
+            <div class="terminal" id="terminal"></div>
+            <div class="tele"><canvas id="tele-canvas" width="340" height="80"></canvas>
+                <div class="tele-leg"><span style="color:#2cb67d">▬ Production</span><span style="color:#ff8906">▬ Température</span><span>60 dernières secondes</span></div></div>
+        </div>
+
+    </div>
+
+    <div class="panel" id="col-lore"><h2><span>🔓 Derniers déblocages</span></h2><div id="unlock-list" class="terminal"></div></div>
+
+    <div class="panel" id="sec-coolers">
+        <h2><span>❄️ Systèmes de Refroidissement</span>
+            <div class="buy-modes">
+                <button class="mode-btn active" data-mode="1">x1</button><button class="mode-btn" data-mode="10">x10</button><button class="mode-btn" data-mode="100">x100</button><button class="mode-btn" data-mode="max">MAX</button>
+            </div>
+        </h2>
+        <div class="list-scroll" id="coolers-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAGE : RECHERCHES ============ -->
+<div class="page" id="page-sing" style="display:none"><div class="panel" style="max-width:760px;margin:0 auto">
+        <div class="prestige-box" id="sec-prestige">
+            <div class="prestige-title">🌀 SINGULARITÉ (Prestige)</div>
+            <p class="prestige-desc">Comprimez toute l'énergie accumulée en un point infiniment dense. L'univers actuel est effacé, mais la mémoire quantique du Cœur conserve une fraction de votre puissance et déverrouille de nouvelles dimensions de recherche. <strong>Attention : chaque effondrement altère définitivement la stabilité du Complexe</strong> (Cicatrice Dimensionnelle) .</p>
+            <div class="req-list">
+                <div id="req-energy" class="req-unmet"></div>
+                <div id="req-gens" class="req-unmet"></div>
+                <div id="req-res" class="req-unmet"></div>
+                <div id="req-mat" class="req-unmet"></div>
+                <div id="req-rank" class="req-unmet"></div>
+            </div>
+            <div class="ghost" id="ghost-line"></div>
+            <button id="btn-prestige" class="btn-prestige" disabled>🔒 Singularité #1 verrouillée</button>
+            <button id="btn-genesis" class="btn-prestige" style="display:none;margin-top:10px">🌌 DÉCLENCHER LA GENÈSE</button>
+            <button id="btn-laws" class="btn-small" style="display:none;margin-top:8px;width:100%;min-height:42px">🌌 Genèse — <span id="seed-count">0</span> 🌱</button>
+        </div>
+</div></div>
+
+<div class="page" id="page-research" style="display:none">
+  <div class="res-grid" style="grid-template-columns:minmax(320px,900px);justify-content:center">
+    <div class="panel" id="sec-research">
+        <h2><span>🔬 Recherches Quantiques</span><span class="badge-milestone" id="research-cap-badge">Plafond : Niv. 15</span></h2>
+        <div class="list-scroll" id="research-list"></div>
+    </div>
+  </div>
+</div>
+<div class="page" id="page-osc" style="display:none"><div style="max-width:760px;margin:0 auto">
+        <div class="panel" id="sec-osc">
+            <h2><span>〰️ Oscilloscope Quantique</span></h2>
+            <div id="osc-locked" class="muted"></div>
+            <div id="osc-body" style="display:none">
+                <canvas id="osc-canvas" width="400" height="130"></canvas>
+                <div class="osc-ctrl">
+                    <label>Fréquence <input type="range" id="osc-f" min="1" max="12" value="6"><b id="osc-fv">6</b></label>
+                    <label>Amplitude <input type="range" id="osc-a" min="1" max="10" value="5"><b id="osc-av">5</b></label>
+                    <label>Phase <input type="range" id="osc-p" min="0" max="11" value="0"><b id="osc-pv">0</b></label>
+                </div>
+                <div class="meter"><div id="osc-meter"></div></div>
+                <p class="muted" id="osc-msg" style="font-size:.82rem;margin:6px 0 0">Réglez les curseurs jusqu'à superposer exactement votre onde à un écho caché. Plus le signal est fort, plus vous êtes proche.</p>
+            </div>
+        </div>
+</div></div>
+
+<!-- ============ PAGE : MATRICE ============ -->
+<div class="page" id="page-tree" style="display:none">
+    <div class="panel">
+        <h2><span>🌳 Matrice de l'Architecte</span><span class="muted" style="font-size:.78rem">Survolez ou touchez un nœud pour voir ses détails</span></h2>
+        <div class="tree-scroll"><div id="tree-wrap"><svg id="tree-svg"></svg></div></div>
+    </div>
+</div>
+
+<!-- ============ PAGE : EXPÉDITIONS ============ -->
+<div class="page" id="page-forge" style="display:none"><div style="max-width:980px;margin:0 auto">
+    <div class="panel">
+        <h2><span>🛰️ Expéditions Subspatiales</span><span class="badge-milestone" id="dm-count"></span></h2>
+        <p class="muted" style="margin:0 0 10px;font-size:.82rem">Envoyez une sonde explorer le vide (temps réel, même hors-ligne). La Matière Noire, obtenue en recyclant des artefacts en double, sert de carburant : en engager plus augmente les chances de réussite.</p>
+        <div class="exp-scene"><canvas id="exp-cv" width="900" height="190"></canvas><div class="exp-sinfo" id="exp-sinfo"></div></div>
+        <div class="exp-bar"><div id="exp-pb"></div></div>
+        <div class="exp-timer"><span id="exp-tl">Aucune expédition en cours.</span><span id="exp-tp"></span></div>
+        <div class="row"><button class="btn-small" id="exp-collect" style="display:none">Collecter</button></div>
+        <div class="exp-log" id="exp-log"><div class="sys">— Journal de bord de l'équipage —</div></div>
+    </div>
+    <div class="panel">
+        <h2><span>🧭 Destinations</span></h2>
+        <div id="exp-list" class="grid-cards"></div>
+    </div>
+</div></div>
+
+<!-- ============ PAGE : CODEX ============ -->
+<div class="page" id="page-codex" style="display:none"><div class="panel">
+    <h2><span>📖 Codex</span></h2>
+    <div class="subtabs" id="codex-tabs"></div>
+    <div id="codex-body"></div>
+</div></div>
+
+<!-- ============ PAGE : ARCHIVES ============ -->
+<div class="page" id="page-laws" style="display:none"><div class="panel" id="sec-laws"><h2><span>🌱 Lois d'Univers</span></h2><div id="laws-body"></div></div></div>
+
+<div class="page" id="page-archives" style="display:none"><div class="panel">
+    <h2><span>🌌 Archives Cosmiques</span><span class="badge-milestone" id="stele-count"></span></h2>
+    <p class="muted" style="margin:0 0 10px;font-size:.85rem">Chaque univers détruit laisse une fiche d'identité. Exposez jusqu'à 3 d'entre eux dans des <b>Stèles de Mémoire</b> pour absorber une fraction de leurs statistiques : +4 % de production et +2 % de clic par stèle.</p>
+    <div id="archives-body" class="grid-cards"></div>
+</div></div>
+
+<!-- ============ MODALES ============ -->
+<div class="modal" id="stats-modal" style="display:none"><div class="modal-card">
+    <h3>📊 Stats <button class="btn-small" id="stats-close">✕</button></h3>
+    <div class="subtabs" id="stats-tabs"></div><div id="stats-body"></div></div></div>
+<div class="modal" id="prestige-modal" style="display:none"><div class="modal-card">
+    <h3>🌀 Singularité</h3><div id="prestige-body"></div>
+    <div class="tutorial-actions"><button class="btn-tuto btn-tuto-skip" id="prestige-cancel">Annuler</button><button class="btn-tuto btn-tuto-next" id="prestige-confirm">Confirmer la Singularité</button></div></div></div>
+<div class="modal" id="scar-modal" style="display:none"><div class="modal-card">
+    <h3>🩸 Cicatrice Dimensionnelle</h3><p>L'effondrement laisse une trace permanente dans la réalité. Choisissez celle que vous porterez :</p><div id="scar-btns"></div></div></div>
+<div class="modal" id="nopress-modal" style="display:none"><div class="modal-card np-card">
+    <div class="np-head"><img id="np-img" alt="" width="40" height="40"><b>K.I.N.A.</b></div><p id="np-msg" class="np-msg"></p>
+    <p class="muted np-pause">Jeu en pause : événements et production suspendus pendant ce message.</p>
+    <div class="np-row" id="np-row"></div></div></div>
+<div class="modal" id="kinawarn-modal" style="display:none"><div class="modal-card np-card">
+    <div class="np-head"><img id="kw-img" alt="" width="40" height="40"><b>K.I.N.A. — Transmission inhabituelle</b></div>
+    <p class="np-msg">Architecte, attention. Cette transmission est particulière : je n'ai jamais capté de signal comme celui-ci. Elle est plus fragile que les échos habituels, et j'ignore ce qu'elle cache. Accordez-la avec soin.</p>
+    <div class="np-row"><button class="np-btn" onclick="kinaWarnClose()">J'ai compris</button></div></div></div>
+<div class="modal" id="oscevt-modal" style="display:none"><div class="modal-card np-card">
+    <div class="np-head"><img id="oe-img" alt="" width="40" height="40"><b>K.I.N.A. — Transmission étrange</b></div>
+    <p class="np-msg">Architecte, une transmission étrange vient de traverser l'oscilloscope. Tout est brouillé et je ne reconnais aucun signal. Le jeu est suspendu tant qu'elle n'est pas stabilisée.</p>
+    <div class="np-row"><button class="np-btn" onclick="oscEvtGo()">Aller à l'oscilloscope</button></div></div></div>
+<div id="evt-banner" style="display:none"><span>⏸️ Jeu en pause : une transmission attend à l'oscilloscope.</span><button class="np-btn" onclick="oscEvtGo()">Aller à l'oscilloscope</button></div>
+<div class="modal" id="relic-modal" style="display:none"><div class="modal-card">
+    <h3>🔮 Artefact de Singularité</h3><p>Un fragment de l'univers disparu s'offre à vous. Choisissez-en un :</p><div id="relic-btns"></div></div></div>
+<div class="modal" id="dilemma-modal" style="display:none"><div class="modal-card">
+    <h3>📡 Choix de l'Architecte</h3><p id="dilemma-text"></p><div id="dilemma-btns"></div><p class="muted" style="font-size:.75rem">La production continue pendant votre décision.</p></div></div>
+<div class="modal" id="genesis-modal" style="display:none"><div class="modal-card">
+    <h3>🌌 Genèse <button class="btn-small" id="genesis-close">✕</button></h3><div id="genesis-body"></div></div></div>
+<div class="modal" id="end-modal" style="display:none"><div class="modal-card end-card">
+    <h3>🌌 <span id="end-title">Épilogue</span> <button class="btn-small" id="end-close">✕</button></h3>
+    <div id="end-text"></div>
+    <div id="end-video-wrap" style="display:none"><div class="end-vbox"><video id="end-video" playsinline webkit-playsinline preload="auto" controls controlsList="nodownload noplaybackrate"></video><button class="end-play" id="end-play" aria-label="Lancer la vidéo">▶</button></div></div>
+    <div class="end-nav"><button class="btn-tuto btn-tuto-next" id="end-next">Suivant →</button></div></div></div>
+</div>
+<div class="modal" id="settings-modal" style="display:none"><div class="modal-card">
+    <h3>⚙️ Paramètres <button class="btn-small" id="settings-close">✕</button></h3>
+    <p><label>Langue / Language : <select id="set-lang" data-notr><option value="fr">Français</option><option value="en">English</option></select></label></p>
+    <p id="row-cols"><label>Disposition PC : <select id="set-cols"><option value="4">4 colonnes (avec le lore)</option><option value="3">3 colonnes (classique)</option></select></label><br><span class="muted" style="font-size:.78rem">Écrans larges uniquement (1280 px et plus).</span></p>
+    <p><label>Format des nombres : <select id="set-fmt"><option value="suffix">k, M, Md, B, T…</option><option value="sci">Scientifique (1.50e12)</option></select></label></p>
+    <p><label><input type="checkbox" id="set-eco"> Mode économie d'énergie (moins d'animations et de particules)</label></p>
+    <p><label>Ambiance du complexe : <select id="set-theme"></select></label></p>
+    <p id="row-easy" style="display:none"><label><input type="checkbox" id="set-easy"> Mode facile des mini-jeux</label><br><span class="muted" style="font-size:.78rem">Zone plus large et plus de temps. Le meilleur résultat devient une réussite partielle : pas de stabilisation parfaite, pas de fragment.</span></p>
+    <p><label>Animations : <input type="range" id="set-anim" min="0" max="100" step="5" style="vertical-align:middle;width:140px"> <b id="set-anim-v"></b></label><br><span class="muted" style="font-size:.78rem">Réduit progressivement les effets visuels du Cœur et les textes flottants. À 0 %, plus aucune animation.</span></p>
+    <p><label>Taille du texte : <input type="range" id="set-text" min="90" max="150" step="5" style="vertical-align:middle;width:140px"> <b id="set-text-v"></b></label></p>
+    <p><label><input type="checkbox" id="set-contrast"> Contraste élevé</label></p>
+    <p><label><input type="checkbox" id="set-cues"> Repères sans couleur (symboles et motifs en plus des couleurs)</label></p>
+    <p class="muted" style="font-size:.8rem">Raccourcis : Espace/Entrée = synthèse • R = refroidir • M = maintenance • touches 1 à 0 (&amp; é " ' ( - è _ ç à) = générateurs • Maj + chiffre = refroidisseurs.</p>
+    <div style="margin-top:14px;border-top:1px solid var(--border-subtle);padding-top:12px"><b>💾 Sauvegarde</b>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button class="btn-small" id="btn-export">📤 Exporter</button><button class="btn-small" id="btn-import-file">📁 Importer un fichier</button><button class="btn-small" id="btn-import-text">📥 Importer le texte ci-dessous</button></div>
+        <textarea id="save-box" placeholder="Le code de sauvegarde apparaît ici après « Exporter ». Collez-y un code pour l'importer." spellcheck="false"></textarea>
+        <div id="save-msg" class="muted" style="font-size:.8rem;margin-top:4px"></div>
+        <input type="file" id="save-file" accept=".txt,.json,.aeth" style="display:none"></div>
+    <p style="margin-top:22px;border-top:1px solid var(--border-subtle);padding-top:12px"><button class="btn-small btn-danger" id="btn-hard-reset">⚠️ Réinitialiser toute la progression</button></p>
+</div></div>
+<div class="modal" id="replace-modal" style="display:none"><div class="modal-card"><h3>🔁 Remplacer un artefact</h3><p id="replace-text"></p><div id="replace-btns" style="display:flex;flex-direction:column;gap:6px"></div><button class="btn-small" id="replace-cancel" style="margin-top:10px">Annuler</button></div></div>
+<div class="modal" id="away-modal" style="display:none"><div class="modal-card"><h3>🌌 Retour au Complexe</h3><p id="away-text"></p>
+    <button class="btn-tuto btn-tuto-next" id="away-ok">Continuer</button></div></div>
+
+<div id="sing-pop" style="display:none"><b>🌀 Singularité disponible !</b><span>Toutes les conditions sont réunies.</span><div><button class="btn-small" id="sing-pop-go">Ouvrir l'onglet</button><button class="btn-small" id="sing-pop-x">Plus tard</button></div></div>
+<div class="tutorial-overlay" id="tutorial-overlay" style="display:none">
+    <div class="tutorial-card">
+        <div class="tc-head"><div class="tc-icon" id="tuto-icon">💡</div><div class="tc-titles"><div class="tutorial-step" id="tuto-step-label"></div><h3 id="tuto-title"></h3></div></div>
+        <div class="tc-dots" id="tuto-dots"></div>
+        <div class="tc-body" id="tuto-desc"></div>
+        <div class="tutorial-actions"><button class="btn-tuto btn-tuto-skip" id="tuto-skip">Passer</button><button class="btn-tuto btn-tuto-next" id="tuto-next">Suivant →</button></div>
+    </div>
+</div>
+
+<div id="eva-card"><img id="eva-img" class="kina-img" alt=""><b id="eva-tone">K.I.N.A.</b><div id="eva-text"></div><div class="row"><button class="btn-small" id="eva-yes">Oui</button><button class="btn-small" id="eva-no">Ignorer</button></div></div>
+<div id="tip"></div>
+<div id="toasts"></div>
+
+<div id="mobile-bar">
+    <div class="mb-temp"><div id="mb-temp"></div></div>
+    <button id="mb-cool">❄️ Refroidir</button>
+    <button id="mb-maint">🔧 Maintenance</button>
+</div>
