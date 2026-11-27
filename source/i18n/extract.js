@@ -26,7 +26,7 @@ for(const f of files){
   });
 }
 // HTML
-const html=fs.readFileSync('/home/claude/v9/body.html','utf8');
+const html=fs.readFileSync(__dirname+'/../body.html','utf8');
 addSeg(html.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<style[\s\S]*?<\/style>/g,''),'body.html');
 for(const m of html.matchAll(/\b(?:title|placeholder|aria-label)="([^"]+)"/g)) addSeg(m[1],'body.html');
 const out=[...keys.entries()].map(([k,v])=>({k,f:[...v][0]}));
